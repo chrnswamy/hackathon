@@ -1,0 +1,203 @@
+Skip to content
+You said:
+Build an AI chatbot for camous information queries including schedules, facilities, dining, library service,and administrative procedures. Deliver a web application with conversational AI and campus database.build using html and css
+ChatGPT said:
+Got it! I’ll help you build a simple web-based AI chatbot for campus information queries like schedules, facilities, dining, library services, and administrative procedures.
+
+Since this is a lightweight demo, I'll:
+
+Use HTML and CSS for the front-end UI
+
+Simulate AI responses with basic JavaScript logic (since you didn’t specify a backend or advanced AI integration)
+
+Include a small campus database as JavaScript objects to query from
+
+If you want, we can later expand it with real AI or backend integration.
+
+Here’s a basic plan:
+UI: A chat window with input box and send button
+
+Logic: On user input, parse keywords and respond with predefined info from campus data
+
+Data: Store campus info in JS objects
+
+Here is the code for the basic chatbot web app:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Campus Info Chatbot</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f7f9fc;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .chat-container {
+    width: 400px;
+    max-width: 90vw;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+  .chat-header {
+    background: #004080;
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    border-radius: 10px 10px 0 0;
+    text-align: center;
+  }
+  .chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    border-bottom: 1px solid #ddd;
+  }
+  .chat-input-area {
+    display: flex;
+    padding: 10px;
+  }
+  .chat-input-area input {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+  }
+  .chat-input-area button {
+    background: #004080;
+    border: none;
+    color: white;
+    padding: 0 20px;
+    margin-left: 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .message {
+    margin-bottom: 15px;
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    line-height: 1.4;
+  }
+  .message.user {
+    background: #cce4ff;
+    margin-left: auto;
+    text-align: right;
+  }
+  .message.bot {
+    background: #e6e6e6;
+    margin-right: auto;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">Campus Info Chatbot</div>
+  <div id="chatMessages" class="chat-messages"></div>
+  <div class="chat-input-area">
+    <input type="text" id="userInput" placeholder="Ask me about campus info..." />
+    <button id="sendBtn">Send</button>
+  </div>
+</div>
+
+<script>
+// Simulated campus data
+const campusData = {
+  schedules: "Classes run Monday to Friday from 8 AM to 6 PM. Check your department's schedule online for exact timings.",
+  facilities: "Campus facilities include a gym, swimming pool, auditorium, sports fields, and computer labs.",
+  dining: "Dining options: Main Cafeteria (7 AM - 8 PM), Coffee Shop (8 AM - 6 PM), and Food Court (10 AM - 9 PM).",
+  library: "The library is open from 8 AM to 10 PM on weekdays and 10 AM to 6 PM on weekends. You can borrow books with your student ID.",
+  admin: "Administrative office hours are Monday to Friday, 9 AM to 5 PM. Services include enrollment, transcripts, and financial aid."
+};
+
+// Helper: simple keyword matching to determine response category
+function getResponseCategory(input) {
+  input = input.toLowerCase();
+  if (/schedule|class|timing|time/.test(input)) return "schedules";
+  if (/facility|gym|pool|auditorium|sports|lab/.test(input)) return "facilities";
+  if (/dining|food|cafeteria|coffee|restaurant|meal/.test(input)) return "dining";
+  if (/library|books|borrow|study/.test(input)) return "library";
+  if (/admin|administrative|enroll|transcript|financial|office/.test(input)) return "admin";
+  return null;
+}
+
+// Display message in chat window
+function addMessage(text, sender) {
+  const chatMessages = document.getElementById("chatMessages");
+  const msgDiv = document.createElement("div");
+  msgDiv.classList.add("message", sender);
+  msgDiv.textContent = text;
+  chatMessages.appendChild(msgDiv);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Handle user input and chatbot response
+function handleUserInput() {
+  const inputElem = document.getElementById("userInput");
+  const userText = inputElem.value.trim();
+  if (!userText) return;
+
+  addMessage(userText, "user");
+  inputElem.value = "";
+
+  // Get category and respond
+  const category = getResponseCategory(userText);
+  if (category && campusData[category]) {
+    addMessage(campusData[category], "bot");
+  } else {
+    addMessage("Sorry, I don't have info on that. Try asking about schedules, facilities, dining, library, or admin procedures.", "bot");
+  }
+}
+
+// Events
+document.getElementById("sendBtn").addEventListener("click", handleUserInput);
+document.getElementById("userInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    handleUserInput();
+  }
+});
+
+// Welcome message
+addMessage("Hello! Ask me about campus schedules, facilities, dining, library services, or administrative procedures.", "bot");
+</script>
+
+</body>
+</html>
+How this works:
+The chatbot UI lets the user type queries.
+
+The JS function getResponseCategory uses simple regex keyword matching to detect which category the user query falls into.
+
+Then it pulls info from the campusData object and replies accordingly.
+
+If it doesn't understand, it asks the user to ask about one of the supported topics.
+
+Would you like me to help you expand this with actual AI integration or backend support later? Or add more polished design?
+
+
+
+
+Attach
+
+Search
+
+Study
+
+Voice
+No file chosenNo file chosen
+ChatGPT can make mistakes. Check important info. See Cookie Preferences.
+
